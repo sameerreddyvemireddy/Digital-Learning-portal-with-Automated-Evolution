@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LearnSphere - JS PBL Poster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a0e1a; --card: #111827; --teal: #00d4b8;
+            --purple: #8b5cf6; --amber: #f5a623; --text: #333;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #e0e0e0; font-family: 'DM Sans', sans-serif; display: flex; justify-content: center; padding: 20px; }
+        
+        .poster {
+            width: 800px; background: white; padding: 30px; border-radius: 5px; box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        /* Header */
+        .header { text-align: center; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .kl-logo { height: 70px; margin-bottom: 10px; }
+        .main-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--navy); }
+        .pbl-tag { background: var(--amber); display: inline-block; padding: 4px 15px; border-radius: 4px; font-weight: 700; font-size: 12px; margin-top: 5px; }
+
+        /* Top Section */
+        .top-row { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 15px; }
+        .abstract-box { background: #fff4e5; border-radius: 12px; padding: 15px; border-left: 5px solid var(--amber); }
+        .arch-box { background: #eef2ff; border-radius: 12px; padding: 15px; border-left: 5px solid var(--purple); text-align: center; }
+        .section-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; margin-bottom: 8px; color: var(--navy); }
+        p { font-size: 12px; line-height: 1.4; color: #444; }
+
+        /* CO Implementation */
+        .co-banner { background: var(--navy); color: white; text-align: center; padding: 8px; font-family: 'Syne', sans-serif; font-weight: 700; border-radius: 6px; letter-spacing: 1px; }
+        .co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .co-card { border: 1px solid #eee; border-radius: 10px; padding: 10px; display: flex; gap: 10px; background: #fafafa; }
+        .co-content { flex: 1; }
+        .co-label { font-size: 11px; font-weight: 800; color: #777; margin-bottom: 2px; }
+        .co-name { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; height: 32px; overflow: hidden; }
+        .co-list { font-size: 10.5px; list-style: none; color: #555; }
+        .co-list li::before { content: "✓ "; color: var(--teal); font-weight: bold; }
+        .co-ss { width: 130px; height: 85px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+
+        /* Conclusion */
+        .conclusion { background: #e6fffa; padding: 15px; border-radius: 10px; border-left: 5px solid var(--teal); }
+
+        /* Footer */
+        .footer { display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid #eee; }
+        .footer-left { font-size: 12px; font-weight: 600; color: var(--muted); }
+        .footer-right { text-align: right; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="poster">
+    <div class="header">
+        <img src="photo_2025-07-31_09-48-18.jpg" class="kl-logo"> <!-- REPLACE WITH YOUR LOGO FILENAME -->
+        <div class="main-title">LearnSphere: Intelligent Digital Learning Platform</div>
+        <div class="pbl-tag">PROJECT BASED LEARNING FROM FWD</div>
+    </div>
+
+    <div class="top-row">
+        <div class="abstract-box">
+            <div class="section-title">Abstract</div>
+            <p>LearnSphere is a web-based educational platform designed to streamline the learning process through structured content delivery. Developed using modern JavaScript (ES6+), HTML5, and CSS3, the project focuses on dynamic DOM manipulation, persistent state management via Browser Storage, and responsive UI design to enhance student engagement and instructor oversight.</p>
+        </div>
+        <div class="arch-box">
+            <div class="section-title">System Architecture</div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--purple); margin-top: 5px;">
+                Browser <br> ↕ <br> JavaScript Engine (Logic) <br> ↕ <br> LocalStorage (Database)
+            </div>
+            <p style="font-size: 10px; margin-top: 10px;">SPA Architecture using JSON-based Data Persistence.</p>
+        </div>
+    </div>
+
+    <div class="co-banner">CO-WISE IMPLEMENTATION</div>
+
+    <div class="co-grid">
+        <!-- CO1 -->
+        <div class="co-card">
+            <div class="co-content">
+                <div class="co-label">CO1</div>
+                <div class="co-name">Internet Fundamentals & HTML/CSS</div>
+                <ul class="co-list">
+                    <li>Semantic HTML Structure</li>
+                    <li>Responsive CSS Flex/Grid</li>
+                    <li>Browser Basics & Architecture</li>
+                </ul>
+            </div>
+            <img src="Screenshot 2026-03-09 202832.png" class="co-ss"> <!-- Screenshot 1 -->
+        </div>
+
+        <!-- CO2 -->
+        <div class="co-card">
+            <div class="co-content">
+                <div class="co-label">CO2</div>
+                <div class="co-name">Forms, Semantic Tags & CSS Layouts</div>
+                <ul class="co-list">
+                    <li>Input Handling & Validation</li>
+                    <li>Advanced CSS Animations</li>
+                    <li>Accessibility Attributes</li>
+                </ul>
+            </div>
+            <img src="Screenshot 2026-03-09 202913.png" class="co-ss"> <!-- Screenshot 2 -->
+        </div>
+
+        <!-- CO3 -->
+        <div class="co-card">
+            <div class="co-content">
+                <div class="co-label">CO3</div>
+                <div class="co-name">JavaScript Programming Essentials</div>
+                <ul class="co-list">
+                    <li>Object & Array Methods</li>
+                    <li>Arrow & Callback Functions</li>
+                    <li>Conditional Logic & Loops</li>
+                </ul>
+            </div>
+            <img src="Screenshot 2026-03-09 202937.png" class="co-ss"> <!-- Screenshot 3 -->
+        </div>
+
+        <!-- CO4 -->
+        <div class="co-card">
+            <div class="co-content">
+                <div class="co-label">CO4</div>
+                <div class="co-name">JS Interactivity, DOM & Events</div>
+                <ul class="co-list">
+                    <li>Event Handling Logic</li>
+                    <li>Real-time DOM Updates</li>
+                    <li>Asynchronous Browser Storage</li>
+                </ul>
+            </div>
+            <img src="Screenshot 2026-03-09 202946.png" class="co-ss"> <!-- Screenshot 4 -->
+        </div>
+    </div>
+
+    <!-- CO5 (Full Width) -->
+    <div class="co-card" style="grid-column: span 2;">
+        <div class="co-content">
+            <div class="co-label">CO5</div>
+            <div class="co-name">Advanced Web Development & Evaluation</div>
+            <p style="font-size: 11px; margin-bottom: 5px;">Implementation of automated quiz evaluation, progress tracking analytics, and ES6 modular programming logic for deployment-ready scalability.</p>
+        </div>
+        <img src="Screenshot 2026-03-09 203811.png" class="co-ss" style="width: 250px;"> <!-- Screenshot 5 -->
+    </div>
+
+    <div class="conclusion">
+        <div class="section-title">Conclusion & Future Scope</div>
+        <p>This project successfully demonstrates the implementation of all Web Development Course Outcomes. LearnSphere provides a robust environment for digital education. **Future Scope:** Integrating API-based video streaming and real-time student-instructor chat modules.</p>
+    </div>
+
+    <div class="footer">
+        <div class="footer-left">Modern Web Technologies • Secure • Scalable</div>
+        <div class="footer-right">
+            <strong>Name:</strong> V.Sameer Reddy <br>
+            <strong>Roll No:</strong> 2520030276 <br>
+            <strong>Cluster:</strong> Cluster 1 <br>
+            <strong>Section:</strong> 2
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

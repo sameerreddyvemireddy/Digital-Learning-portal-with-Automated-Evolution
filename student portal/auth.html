@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LearnSphere — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0a0e1a;--navy2:#111827;--card:#161d2e;--border:#1e2a40;--teal:#00d4b8;--purple:#8b5cf6;--amber:#f5a623;--text:#e8edf7;--muted:#6b7a99;--err:#ef4444;--ok:#22c55e}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;display:flex;color:var(--text);overflow:hidden}
+
+/* LEFT */
+.lp{width:55%;background:linear-gradient(135deg,#0d1b35,#0a0e1a,#091628);position:relative;display:flex;flex-direction:column;justify-content:center;padding:60px;overflow:hidden}
+.lp::before{content:'';position:absolute;top:-200px;left:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,184,.13),transparent 70%);pointer-events:none}
+.lp::after{content:'';position:absolute;bottom:-150px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,.1),transparent 70%);pointer-events:none}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:56px;position:relative;z-index:1}
+.logo-ico{width:44px;height:44px;background:linear-gradient(135deg,var(--teal),var(--purple));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo-txt{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--teal),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.headline{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1.1;margin-bottom:20px;position:relative;z-index:1}
+.headline span{color:var(--teal)}
+.sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:420px;margin-bottom:44px;position:relative;z-index:1}
+.stats{display:flex;gap:32px;position:relative;z-index:1}
+.stat-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--teal)}
+.stat-l{font-size:12px;color:var(--muted);margin-top:2px}
+.fcards{position:absolute;right:-24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:2}
+.fc{background:rgba(22,29,46,.92);border:1px solid var(--border);border-radius:14px;padding:14px 18px;backdrop-filter:blur(20px);min-width:176px;animation:float 3s ease-in-out infinite}
+.fc:nth-child(2){animation-delay:.9s}.fc:nth-child(3){animation-delay:1.8s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc-lbl{font-size:10px;color:var(--muted);margin-bottom:3px}.fc-ico{font-size:17px;margin-bottom:3px}
+.fc-val{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+
+/* RIGHT */
+.rp{width:45%;display:flex;align-items:center;justify-content:center;padding:36px;background:var(--navy2);overflow-y:auto}
+.box{width:100%;max-width:420px}
+.tabs{display:flex;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:28px}
+.tab{flex:1;padding:10px;text-align:center;border-radius:9px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);transition:all .25s;user-select:none}
+.tab.on{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff;font-weight:600}
+.form{display:none}.form.on{display:block}
+.ftitle{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:5px}
+.fsub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.roles{display:flex;gap:10px;margin-bottom:18px}
+.rbtn{flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.rbtn.on{border-color:var(--teal);color:var(--teal);background:rgba(0,212,184,.08)}
+.fg{margin-bottom:14px;position:relative}
+.fg label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.fg input,.fg select{width:100%;padding:11px 15px;background:var(--card);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus{border-color:var(--teal)}
+.fg input::placeholder{color:var(--muted)}
+.fg select option{background:var(--card)}
+.eye{position:absolute;right:13px;top:34px;color:var(--muted);cursor:pointer;font-size:15px;user-select:none}
+.emsg{font-size:11px;color:var(--err);margin-top:3px;display:none}
+.fg.err input{border-color:var(--err)}.fg.err .emsg{display:block}
+.frow{display:flex;gap:11px}.frow .fg{flex:1}
+.sbtn{width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--purple));border:none;border-radius:11px;color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;transition:opacity .2s,transform .1s}
+.sbtn:hover{opacity:.9;transform:translateY(-1px)}.sbtn:active{transform:none}
+.div{display:flex;align-items:center;gap:11px;margin:18px 0;color:var(--muted);font-size:12px}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--border)}
+.sbtns{display:flex;gap:10px}
+.sdemo{flex:1;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;cursor:pointer;text-align:center;transition:border-color .2s;font-family:'DM Sans',sans-serif}
+.sdemo:hover{border-color:var(--teal);color:var(--teal)}
+.sbar{height:4px;background:var(--border);border-radius:2px;margin-top:5px;overflow:hidden}
+.sfill{height:100%;border-radius:2px;transition:width .3s,background .3s;width:0}
+.stxt{font-size:11px;color:var(--muted);margin-top:2px}
+.toast{position:fixed;top:22px;right:22px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 18px;font-size:14px;z-index:9999;transform:translateX(130%);transition:transform .3s ease;display:flex;align-items:center;gap:9px;min-width:250px;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.toast.show{transform:translateX(0)}.toast.ok{border-color:var(--ok)}.toast.err{border-color:var(--err)}
+@media(max-width:768px){.lp{display:none}.rp{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="lp">
+  <div class="logo"><div class="logo-ico">🎓</div><div class="logo-txt">LearnSphere</div></div>
+  <div class="headline">Learn Smarter.<br>Grow <span>Faster.</span></div>
+  <div class="sub">Your intelligent digital learning platform. Structured courses, automated quizzes, progress tracking and personalized recommendations — all in one place.</div>
+  <div class="stats">
+    <div><div class="stat-n">12K+</div><div class="stat-l">Students</div></div>
+    <div><div class="stat-n">6</div><div class="stat-l">Courses</div></div>
+    <div><div class="stat-n">98%</div><div class="stat-l">Satisfaction</div></div>
+  </div>
+  <div class="fcards">
+    <div class="fc"><div class="fc-ico">🏆</div><div class="fc-lbl">Top Performer</div><div class="fc-val">Rahul Sharma</div></div>
+    <div class="fc"><div class="fc-ico">📈</div><div class="fc-lbl">Completed This Month</div><div class="fc-val">2,840 Courses</div></div>
+    <div class="fc"><div class="fc-ico">⚡</div><div class="fc-lbl">Avg Quiz Score</div><div class="fc-val">82 / 100</div></div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="rp">
+  <div class="box">
+    <div class="tabs">
+      <div class="tab on" id="tab-login" onclick="switchTab('login')">Sign In</div>
+      <div class="tab" id="tab-reg" onclick="switchTab('reg')">Create Account</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form on" id="f-login">
+      <div class="ftitle">Welcome back 👋</div>
+      <div class="fsub">Sign in to continue your learning journey.</div>
+      <div class="roles">
+        <button class="rbtn on" id="lr-student" onclick="setLRole('student')">🎓 Student</button>
+        <button class="rbtn" id="lr-instructor" onclick="setLRole('instructor')">👨‍🏫 Instructor</button>
+      </div>
+      <div class="fg" id="g-email">
+        <label>Email Address</label>
+        <input type="email" id="l-email" placeholder="you@example.com"/>
+        <span class="emsg">Enter a valid email</span>
+      </div>
+      <div class="fg" id="g-pass">
+        <label>Password</label>
+        <input type="password" id="l-pass" placeholder="Your password"/>
+        <span class="eye" onclick="toggleEye('l-pass',this)">👁️</span>
+        <span class="emsg">Password required</span>
+      </div>
+      <div style="text-align:right;margin-bottom:14px"><a href="#" style="font-size:12px;color:var(--teal);text-decoration:none">Forgot password?</a></div>
+      <button class="sbtn" onclick="doLogin()">Sign In →</button>
+      <div class="div">or try demo</div>
+      <div class="sbtns">
+        <div class="sdemo" onclick="demoLogin('student')">🎓 Demo Student</div>
+        <div class="sdemo" onclick="demoLogin('instructor')">👨‍🏫 Demo Instructor</div>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form" id="f-reg">
+      <div class="ftitle">Join LearnSphere 🚀</div>
+      <div class="fsub">Create your free account and start learning today.</div>
+      <div class="roles">
+        <button class="rbtn on" id="rr-student" onclick="setRRole('student')">🎓 Student</button>
+        <button class="rbtn" id="rr-instructor" onclick="setRRole('instructor')">👨‍🏫 Instructor</button>
+      </div>
+      <div class="frow">
+        <div class="fg" id="g-fn"><label>First Name</label><input type="text" id="r-fn" placeholder="Rahul"/><span class="emsg">Required</span></div>
+        <div class="fg" id="g-ln"><label>Last Name</label><input type="text" id="r-ln" placeholder="Sharma"/><span class="emsg">Required</span></div>
+      </div>
+      <div class="fg" id="g-remail"><label>Email Address</label><input type="email" id="r-email" placeholder="you@example.com"/><span class="emsg">Valid email required</span></div>
+      <div class="fg" id="g-rpass">
+        <label>Password</label>
+        <input type="password" id="r-pass" placeholder="Min 6 characters" oninput="chkStrength(this.value)"/>
+        <span class="eye" onclick="toggleEye('r-pass',this)">👁️</span>
+        <div class="sbar"><div class="sfill" id="s-fill"></div></div>
+        <div class="stxt" id="s-txt">Enter a password</div>
+        <span class="emsg">Min 6 characters</span>
+      </div>
+      <div class="fg" id="g-subj" style="display:none">
+        <label>Primary Subject</label>
+        <select id="r-subj">
+          <option value="">Select subject</option>
+          <option>Java Programming</option><option>Python</option>
+          <option>Data Structures & Algorithms</option><option>Mathematics</option>
+          <option>Aptitude & Reasoning</option><option>Interview Preparation</option>
+        </select>
+      </div>
+      <button class="sbtn" onclick="doRegister()">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="t-ico">✅</span><span id="t-msg">Done!</span></div>
+
+<script>
+var lRole='student', rRole='student';
+
+function switchTab(t){
+  document.getElementById('tab-login').classList.toggle('on',t==='login');
+  document.getElementById('tab-reg').classList.toggle('on',t==='reg');
+  document.getElementById('f-login').classList.toggle('on',t==='login');
+  document.getElementById('f-reg').classList.toggle('on',t==='reg');
+}
+
+function setLRole(r){
+  lRole=r;
+  document.getElementById('lr-student').classList.toggle('on',r==='student');
+  document.getElementById('lr-instructor').classList.toggle('on',r==='instructor');
+}
+
+function setRRole(r){
+  rRole=r;
+  document.getElementById('rr-student').classList.toggle('on',r==='student');
+  document.getElementById('rr-instructor').classList.toggle('on',r==='instructor');
+  document.getElementById('g-subj').style.display=r==='instructor'?'block':'none';
+}
+
+function toggleEye(id,el){
+  var i=document.getElementById(id);
+  i.type=i.type==='password'?'text':'password';
+  el.textContent=i.type==='password'?'👁️':'🙈';
+}
+
+function chkStrength(v){
+  var f=document.getElementById('s-fill'),t=document.getElementById('s-txt'),s=0;
+  if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  var lvl=[{w:'0%',c:'transparent',t:'Too short'},{w:'25%',c:'#ef4444',t:'Weak'},{w:'50%',c:'#f59e0b',t:'Fair'},{w:'75%',c:'#3b82f6',t:'Good'},{w:'100%',c:'#22c55e',t:'Strong 💪'}][Math.min(s,4)];
+  f.style.width=lvl.w;f.style.background=lvl.c;t.textContent=lvl.t;
+}
+
+function toast(msg,type){
+  var el=document.getElementById('toast');
+  document.getElementById('t-msg').textContent=msg;
+  document.getElementById('t-ico').textContent=type==='ok'?'✅':'❌';
+  el.className='toast show '+(type==='ok'?'ok':'err');
+  setTimeout(function(){el.classList.remove('show')},3500);
+}
+
+function doLogin(){
+  var email=document.getElementById('l-email').value.trim();
+  var pass=document.getElementById('l-pass').value;
+  var eOk=/\S+@\S+\.\S+/.test(email), pOk=pass.length>0;
+  document.getElementById('g-email').classList.toggle('err',!eOk);
+  document.getElementById('g-pass').classList.toggle('err',!pOk);
+  if(!eOk||!pOk) return;
+
+  // Check default instructor accounts
+  var defInst=[
+    {id:'di1',name:'Dr. Ramesh Kumar',email:'ramesh@learnsphere.com',password:'inst123',role:'instructor',subject:'Java',joinDate:'2024-01-01'},
+    {id:'di2',name:'Prof. Anita Singh',email:'anita@learnsphere.com',password:'inst123',role:'instructor',subject:'Python',joinDate:'2024-01-01'}
+  ];
+  if(lRole==='instructor'){
+    var found=defInst.find(function(i){return i.email===email&&i.password===pass;});
+    if(found){
+      sessionStorage.setItem('ls_user',JSON.stringify(found));
+      toast('Welcome, '+found.name+'! 👋','ok');
+      setTimeout(function(){window.location.href='index.html';},1200);
+      return;
+    }
+  }
+
+  // Check registered users
+  var users=JSON.parse(localStorage.getItem('ls_users')||'[]');
+  var user=users.find(function(u){return u.email===email&&u.password===pass&&u.role===lRole;});
+  if(user){
+    sessionStorage.setItem('ls_user',JSON.stringify(user));
+    toast('Welcome back, '+user.name+'!','ok');
+    setTimeout(function(){window.location.href='index.html';},1200);
+  } else {
+    toast('Wrong email or password. Try Demo login!','err');
+  }
+}
+
+function doRegister(){
+  var fn=document.getElementById('r-fn').value.trim();
+  var ln=document.getElementById('r-ln').value.trim();
+  var em=document.getElementById('r-email').value.trim();
+  var pw=document.getElementById('r-pass').value;
+  var ok=true;
+  document.getElementById('g-fn').classList.toggle('err',!fn); if(!fn)ok=false;
+  document.getElementById('g-ln').classList.toggle('err',!ln); if(!ln)ok=false;
+  document.getElementById('g-remail').classList.toggle('err',!/\S+@\S+\.\S+/.test(em)); if(!/\S+@\S+\.\S+/.test(em))ok=false;
+  document.getElementById('g-rpass').classList.toggle('err',pw.length<6); if(pw.length<6)ok=false;
+  if(!ok) return;
+
+  var users=JSON.parse(localStorage.getItem('ls_users')||'[]');
+  if(users.find(function(u){return u.email===em;})){toast('Email already registered!','err');return;}
+
+  var u={
+    id:'u_'+Date.now(),
+    name:fn+' '+ln,
+    email:em,password:pw,role:rRole,
+    subject:rRole==='instructor'?document.getElementById('r-subj').value:'',
+    joinDate:new Date().toISOString().split('T')[0],
+    enrolled:[],progress:{},quizScores:{},activityDates:[]
+  };
+  users.push(u);
+  localStorage.setItem('ls_users',JSON.stringify(users));
+  sessionStorage.setItem('ls_user',JSON.stringify(u));
+  toast('Account created! Welcome, '+fn+'! 🎉','ok');
+  setTimeout(function(){window.location.href='index.html';},1400);
+}
+
+function demoLogin(role){
+  var demos={
+    student:{id:'demo_s',name:'Demo Student',email:'demo@student.com',role:'student',
+      enrolled:[1,3],progress:{1:60,3:30},quizScores:{1:75,3:55,4:80},
+      activityDates:[new Date().toISOString().split('T')[0]],joinDate:'2025-01-01'},
+    instructor:{id:'demo_i',name:'Dr. Demo Instructor',email:'demo@inst.com',role:'instructor',
+      subject:'Java',joinDate:'2024-06-01'}
+  };
+  sessionStorage.setItem('ls_user',JSON.stringify(demos[role]));
+  toast('Demo '+(role==='student'?'Student':'Instructor')+' logged in! 🚀','ok');
+  setTimeout(function(){window.location.href='index.html';},1200);
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    if(document.getElementById('f-login').classList.contains('on')) doLogin();
+    else doRegister();
+  }
+});
+</script>
+</body>
+</html>
